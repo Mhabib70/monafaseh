@@ -1,7 +1,5 @@
 "use client";
 
-import { ArtBanner } from "@/components/darahim/quran-art";
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -203,7 +201,6 @@ export function CreateSessionView() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6 text-center"
         >
-          <ArtBanner kind="quran" height={120} className="mb-2" />
           <NoorBadge variant="green" icon={<Sparkles className="h-3 w-3" />}>
             محفل شخصی خود را بسازید
           </NoorBadge>

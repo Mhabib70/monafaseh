@@ -19,7 +19,6 @@ import { useNoorStore } from "@/store/noor-store";
 import { useToast } from "@/hooks/use-toast";
 import { qariRankDef, qariBadgeLabel } from "@/lib/noorcraft/constants";
 import { TRUSTED_COMPETITIONS } from "@/lib/noorcraft/trusted-competitions";
-import { ArtPattern, ArtScroll, ArtSeal } from "@/components/darahim/quran-art";
 
 interface GalleryItem { url: string; thumb: string }
 
@@ -187,7 +186,7 @@ export function ProfileView() {
   if (loading) {
     return (
       <div className="grid min-h-[60vh] place-items-center">
-        <Loader2 className="h-8 w-8 animate-spin text-lime" />
+        <Loader2 className="h-8 w-8 animate-spin text-noor-yellow" />
       </div>
     );
   }
@@ -196,11 +195,10 @@ export function ProfileView() {
     return (
       <div className="grid min-h-[60vh] place-items-center px-4">
         <div className="text-center">
-          <ArtSeal className="mx-auto h-28 w-auto opacity-80" />
-          <p className="mt-2 text-muted-foreground">این صفحه پیدا نشد.</p>
+          <p className="text-muted-foreground">این صفحه پیدا نشد.</p>
           <button
             onClick={() => setView("dashboard")}
-            className="n-cta mt-4 rounded-full px-6 py-2.5 text-sm font-extrabold"
+            className="mt-4 rounded-lg bg-noor-sky px-4 py-2 text-sm font-bold text-white"
           >
             بازگشت
           </button>
@@ -223,24 +221,23 @@ export function ProfileView() {
   const hasAbout = !!(p.education || p.honors || p.favoriteReciter || p.ranks.length > 0 || p.interests.length > 0 || p.skills.length > 0);
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] bg-noor-hero pb-28" onClick={() => menuOpen && setMenuOpen(false)}>
-      <ArtPattern className="absolute inset-x-0 top-0 h-[340px] opacity-[0.1]" />
-      <div className="relative mx-auto max-w-xl">
+    <div className="min-h-[calc(100vh-4rem)] bg-background pb-24" onClick={() => menuOpen && setMenuOpen(false)}>
+      <div className="mx-auto max-w-xl">
         {/* ── ردیف نام و منو (هدر اینستاگرامی) ── */}
         <div className="flex items-center gap-1.5 px-4 pt-4">
-          <h1 className="text-2xl leading-none text-white">{p.fullName}</h1>
+          <h1 className="text-xl font-bold leading-none text-noor-navy dark:text-white">{p.fullName}</h1>
           {p.verified && <VerifiedBadge size={17} rank={p.qariRank} />}
           <div className="relative ms-auto">
             <button
               aria-label="منو"
               onClick={(e) => { e.stopPropagation(); setMenuOpen((v) => !v); }}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-white/80 backdrop-blur-md transition active:scale-95"
+              className="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition hover:bg-muted"
             >
               <MoreVertical className="h-5 w-5" />
             </button>
             {menuOpen && (
               <div
-                className="n-glass absolute end-0 top-11 z-30 w-48 overflow-hidden !rounded-2xl py-1"
+                className="absolute end-0 top-9 z-30 w-44 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-lg"
                 onClick={(e) => e.stopPropagation()}
               >
                 {isOwn && (
@@ -275,7 +272,7 @@ export function ProfileView() {
           {isOwn ? (
             <button
               onClick={() => setView("dashboard")}
-              className="flex items-center gap-1 text-[13px] font-extrabold text-lime transition hover:opacity-80"
+              className="flex items-center gap-1 text-[13px] font-bold text-noor-sky transition hover:opacity-80"
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
               پنل کاربری
@@ -296,7 +293,7 @@ export function ProfileView() {
         {/* ── ردیف آواتار و آمار ── */}
         <div className="flex items-center gap-5 px-4 pt-3">
           <div className="relative shrink-0">
-            <div className="rounded-full p-[3px] shadow-[0_0_36px_-6px_rgba(200,245,30,0.6)]" style={{ background: `linear-gradient(140deg, #C8F51E, ${rankColor})` }}>
+            <div className="rounded-full p-[3px]" style={{ background: `linear-gradient(140deg, ${rankColor}, #FFC400)` }}>
               <NoorAvatar
                 name={p.fullName}
                 color={p.avatarColor}
@@ -306,10 +303,10 @@ export function ProfileView() {
               />
             </div>
             {p.online && (
-              <span className="absolute bottom-1 end-1 h-4 w-4 rounded-full border-2 border-background bg-lime shadow-[0_0_10px_rgba(200,245,30,0.9)]" />
+              <span className="absolute bottom-1 end-1 h-4 w-4 rounded-full border-2 border-background bg-noor-green" />
             )}
           </div>
-          <div className="grid flex-1 grid-cols-3 gap-2 text-center">
+          <div className="flex flex-1 items-center justify-around text-center">
             <Stat value={fa(p.gallery.length)} label="پست" />
             <Stat value={fa(p.stats.noorPoints)} label="امتیاز نور" />
             <Stat value={fa(p.stats.sessionsAttended)} label="محفل" />
@@ -318,7 +315,7 @@ export function ProfileView() {
 
         {/* ── نام، دسته و بیو ── */}
         <div className="px-4 pt-3">
-          <div className="text-sm font-extrabold text-white">{p.fullName}</div>
+          <div className="text-sm font-bold text-noor-navy dark:text-white">{p.fullName}</div>
           {metaLine && (
             <div className="mt-0.5 flex items-center gap-1 text-[13px] text-muted-foreground">
               <Mic2 className="h-3.5 w-3.5" />
@@ -333,21 +330,22 @@ export function ProfileView() {
           {isOwn ? (
             <button
               onClick={() => setView("auth")}
-              className="d-btn-ink w-full rounded-full py-2.5 text-sm font-extrabold transition active:scale-[0.98]"
+              className="w-full rounded-lg border border-noor-sky/60 py-1.5 text-sm font-bold text-noor-sky transition hover:bg-noor-sky/10"
             >
               ویرایش پروفایل
             </button>
           ) : p.privateSession ? (
             <button
               onClick={bookSession}
-              className="n-cta w-full rounded-full py-3.5 text-sm font-extrabold"
+              className="w-full rounded-lg py-2 text-sm font-black text-noor-navy shadow-sm transition hover:brightness-105"
+              style={{ background: "linear-gradient(140deg,#FFE58A,#FFC400 55%,#e09e00)" }}
             >
               رزرو جلسه خصوصی — {fa(p.privateSession.price)} امتیاز
             </button>
           ) : null}
           <button
             onClick={shareProfile}
-            className="w-full rounded-full border border-white/12 bg-white/[0.06] py-2.5 text-sm font-bold text-foreground transition active:scale-[0.98]"
+            className="w-full rounded-lg bg-muted py-1.5 text-sm font-bold text-foreground transition hover:bg-muted/70"
           >
             اشتراک‌گذاری پروفایل
           </button>
@@ -358,8 +356,8 @@ export function ProfileView() {
           <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto px-4 pb-1">
             {p.skills.slice(0, 12).map((s) => (
               <div key={s} className="flex w-[68px] shrink-0 flex-col items-center gap-1">
-                <div className="h-16 w-16 rounded-full border-2 p-[3px] shadow-[0_0_18px_-6px_rgba(200,245,30,0.7)]" style={{ borderColor: "#C8F51E99" }}>
-                  <div className="grid h-full w-full place-items-center rounded-full bg-white/[0.07] text-lg font-black text-lime">
+                <div className="h-16 w-16 rounded-full border-2 p-[3px]" style={{ borderColor: `${rankColor}88` }}>
+                  <div className="grid h-full w-full place-items-center rounded-full bg-muted text-lg font-black text-noor-navy dark:text-white">
                     {s.trim().charAt(0)}
                   </div>
                 </div>
@@ -370,7 +368,7 @@ export function ProfileView() {
         )}
 
         {/* ── تب‌ها ── */}
-        <div className="mt-5 border-t border-white/10">
+        <div className="mt-4 border-t border-border">
           <div className="grid grid-cols-3">
             <TabButton icon={<LayoutGrid className="h-5 w-5" />} label="پست‌ها" active={tab === "posts"} onClick={() => setTab("posts")} />
             <TabButton icon={<UserRound className="h-5 w-5" />} label="درباره" active={tab === "about"} onClick={() => setTab("about")} disabled={!hasAbout} />
@@ -383,7 +381,9 @@ export function ProfileView() {
           <div className="px-1 pt-1">
             {p.gallery.length === 0 ? (
               <div className="grid place-items-center py-14 text-center">
-                <ArtScroll className="h-28 w-auto" />
+                <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-border">
+                  <Camera className="h-7 w-7 text-muted-foreground" />
+                </div>
                 <p className="mt-3 text-sm font-bold">هنوز پستی نیست</p>
                 {isOwn && (
                   <>
@@ -398,7 +398,7 @@ export function ProfileView() {
                     <button
                       onClick={() => fileRef.current?.click()}
                       disabled={uploading}
-                      className="n-cta mt-3 rounded-full px-6 py-2.5 text-sm font-extrabold disabled:opacity-50"
+                      className="mt-3 rounded-lg bg-noor-sky px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
                     >
                       {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : "افزودن اولین پست"}
                     </button>
@@ -406,7 +406,7 @@ export function ProfileView() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-1 px-1 [&_img]:rounded-xl">
+              <div className="grid grid-cols-3 gap-[3px]">
                 {p.gallery.map((g) => (
                   <div key={g.url} className="group relative aspect-square">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -431,7 +431,7 @@ export function ProfileView() {
                   <button
                     onClick={() => fileRef.current?.click()}
                     disabled={uploading}
-                    className="grid aspect-square place-items-center border border-dashed border-lime/30 text-lime/70 transition hover:border-lime hover:text-lime disabled:opacity-50"
+                    className="grid aspect-square place-items-center border border-dashed border-border text-muted-foreground transition hover:border-noor-sky/60 hover:text-foreground disabled:opacity-50"
                   >
                     {uploading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Plus className="h-7 w-7" />}
                   </button>
@@ -445,14 +445,14 @@ export function ProfileView() {
         {tab === "about" && (
           <div className="space-y-1 px-4 pt-3 text-sm">
             {p.education && (
-              <Row icon={<GraduationCap className="h-4 w-4 text-lime" />} label="تحصیلات" value={p.education} />
+              <Row icon={<GraduationCap className="h-4 w-4 text-noor-sky" />} label="تحصیلات" value={p.education} />
             )}
             {p.favoriteReciter && (
-              <Row icon={<Mic2 className="h-4 w-4 text-lime" />} label="قاری اقتدا" value={p.favoriteReciter} />
+              <Row icon={<Mic2 className="h-4 w-4 text-noor-sky" />} label="قاری اقتدا" value={p.favoriteReciter} />
             )}
             {p.honors && (
               <div className="flex items-start gap-2 py-2">
-                <Award className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-noor-yellow" />
                 <div>
                   <div className="text-xs text-muted-foreground">مدارج و افتخارات</div>
                   <div className="whitespace-pre-line font-bold leading-6">{p.honors}</div>
@@ -461,7 +461,7 @@ export function ProfileView() {
             )}
             {p.ranks.length > 0 && (
               <div className="flex items-start gap-2 py-2">
-                <Award className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-noor-yellow" />
                 <div className="min-w-0">
                   <div className="text-xs text-muted-foreground">مقام‌های رسمی تأییدشده</div>
                   <ul className="mt-1 space-y-1">
@@ -492,7 +492,7 @@ export function ProfileView() {
                 <div className="text-xs text-muted-foreground">مهارت‌های قرآنی</div>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {p.skills.map((s) => (
-                    <span key={s} className="rounded-full border border-lime/30 bg-lime/10 px-2.5 py-1 text-[11px] font-bold text-lime">{s}</span>
+                    <span key={s} className="rounded-full bg-noor-sky/10 px-2.5 py-1 text-[11px] font-bold text-noor-navy dark:text-sky-200">{s}</span>
                   ))}
                 </div>
               </div>
@@ -502,7 +502,7 @@ export function ProfileView() {
                 <div className="text-xs text-muted-foreground">علاقه‌مندی‌ها</div>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {p.interests.map((it) => (
-                    <span key={it} className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-bold">{it}</span>
+                    <span key={it} className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold">{it}</span>
                   ))}
                 </div>
               </div>
@@ -518,7 +518,7 @@ export function ProfileView() {
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="n-glass mb-2.5 flex items-center gap-3 !rounded-2xl px-4 py-3.5"
+                className="flex items-center gap-3 border-b border-border py-3 last:border-0"
               >
                 <span className="text-lg">{s.icon}</span>
                 <span className="text-sm font-bold">{s.label}</span>
@@ -554,9 +554,9 @@ export function ProfileView() {
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="n-glass !rounded-2xl px-1 py-2.5">
-      <div className="text-lg font-extrabold leading-tight text-white">{value}</div>
-      <div className="mt-0.5 text-[10.5px] font-bold text-white/50">{label}</div>
+    <div>
+      <div className="text-base font-black leading-tight text-noor-navy dark:text-white">{value}</div>
+      <div className="text-[11px] text-muted-foreground">{label}</div>
     </div>
   );
 }
@@ -575,7 +575,7 @@ function TabButton({
       onClick={onClick}
       disabled={disabled}
       className={`flex flex-col items-center gap-0.5 border-t-2 py-2 text-[10px] font-bold transition ${
-        active ? "border-lime text-lime" : "border-transparent text-muted-foreground"
+        active ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"
       } ${disabled ? "opacity-30" : "hover:text-foreground"}`}
     >
       {icon}
@@ -586,7 +586,7 @@ function TabButton({
 
 function Row({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-2 border-b border-white/[0.07] py-3 last:border-0">
+    <div className="flex items-center gap-2 border-b border-border/60 py-2.5 last:border-0">
       {icon}
       <span className="text-xs text-muted-foreground">{label}</span>
       <span className="ms-auto truncate text-end font-bold">{value}</span>

@@ -1,7 +1,5 @@
 "use client";
 
-import { ArtBanner } from "@/components/darahim/quran-art";
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,7 +34,6 @@ import { NoorBadge } from "../noor-badge";
 import { ParticleEffect } from "../particle-effect";
 import { AvatarUploader } from "../avatar-uploader";
 import { useNoorStore, makeStarterUser, calculateProfileCompletion } from "@/store/noor-store";
-import { saveAuthToken } from "@/lib/client-token";
 import {
   IRAN_PROVINCES,
   QURAN_INTERESTS,
@@ -140,7 +137,6 @@ export function AuthView() {
       });
       const d = await res.json();
       if (d.ok && d.linked && d.user) {
-        saveAuthToken(d.token);
         signIn(d.user);
         toast({ title: "ورود موفق ✓", description: "با حساب ایتا وارد شدید." });
         setView("dashboard");
@@ -401,7 +397,6 @@ export function AuthView() {
       }
 
       // Login is automatic — cookie is set by server
-      saveAuthToken(data.token);
       signIn(data.user);
       linkPendingEitaa();
       toast({
@@ -446,7 +441,6 @@ export function AuthView() {
       }
 
       signIn(data.user);
-      saveAuthToken(data.token);
       linkPendingEitaa();
       toast({
         title: "ورود موفق ✓",
@@ -473,7 +467,6 @@ export function AuthView() {
           animate={{ opacity: 1, y: 0 }}
           className="mx-auto mb-6 text-center"
         >
-          <ArtBanner kind="lantern" height={130} className="mb-2" />
           <NoorBadge variant="yellow" icon={<Sparkles className="h-3 w-3" />}>
             {isEditMode ? "ویرایش پروفایل" : "ورود به محفل منافسه"}
           </NoorBadge>

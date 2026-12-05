@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
-import { sessionCookieOptions } from "@/lib/session-token";
 
 // Generate a simple token
 function generateToken(userId: string): string {
@@ -136,11 +135,15 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       ok: true,
       user: fullUser,
-      // توکن در پاسخ برای پشتیبانی از حالت iframe پیش‌نمایش (بدون کوکی)
-      token,
     });
 
-    response.cookies.set("monafaseh-token", token, sessionCookieOptions(request));
+    response.cookies.set("monafaseh-token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 30 * 24 * 60 * 60,
+    });
 
     console.log("[Auth] Login successful for:", user.fullName);
     return response;

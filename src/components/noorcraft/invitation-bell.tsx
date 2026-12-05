@@ -170,11 +170,11 @@ export function InvitationBell() {
       {/* Bell button */}
       <button
         onClick={() => setShowDropdown((v) => !v)}
-        className="relative grid h-11 w-11 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-foreground backdrop-blur-md transition active:scale-95"
+        className="relative grid h-9 w-9 place-items-center rounded-full bg-white/70 text-noor-navy transition hover:bg-white dark:bg-white/10 dark:text-white"
         aria-label="دعوت‌ها"
         title="دعوت‌ها"
       >
-        <Bell className="h-4.5 w-4.5" />
+        <Bell className="h-4 w-4" />
         {pending.length > 0 && (
           <motion.span
             initial={{ scale: 0 }}

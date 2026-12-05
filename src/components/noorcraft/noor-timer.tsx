@@ -55,22 +55,22 @@ export function NoorTimer({
 
   const minutes = Math.floor(remaining / 60);
   const seconds = remaining % 60;
-  const display = `${minutes}:${seconds.toString().padStart(2, "0")}`.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  const display = `${minutes}:${seconds.toString().padStart(2, "0")}`;
 
   const color =
-    progress > 0.5 ? "#C8F51E" : progress > 0.2 ? "#FFB84D" : "#FF6B4A";
+    progress > 0.5 ? "#7CFC00" : progress > 0.2 ? "#FFD700" : "#FF7F7F";
 
   return (
     <div
       className={`relative grid place-items-center ${className ?? ""}`}
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} className="-rotate-90 overflow-visible">
+      <svg width={size} height={size} className="-rotate-90">
         <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke="rgba(255, 255, 255, 0.09)"
+          stroke="rgba(135, 206, 235, 0.25)"
           strokeWidth={stroke}
           fill="none"
         />
@@ -82,7 +82,6 @@ export function NoorTimer({
           strokeWidth={stroke}
           fill="none"
           strokeLinecap="round"
-          style={{ filter: `drop-shadow(0 0 6px ${color}99)` }}
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: offset }}
@@ -92,7 +91,7 @@ export function NoorTimer({
       <div className="absolute inset-0 grid place-items-center">
         <div className="flex flex-col items-center">
           <span
-            className="font-extrabold tabular-nums"
+            className="font-mono font-extrabold tabular-nums"
             style={{ color, fontSize: size * 0.18 }}
           >
             {display}

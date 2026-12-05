@@ -1,7 +1,5 @@
 "use client";
 
-import { ArtBanner } from "@/components/darahim/quran-art";
-
 import { useMemo, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -395,7 +393,6 @@ export function SessionsView() {
                 </span>
               )}
             </div>
-            <ArtBanner kind="mic" height={130} className="mb-2" />
             <h1 className="mt-3 text-3xl font-extrabold text-noor-navy dark:text-white">
               انتخاب محفل تلاوت
             </h1>

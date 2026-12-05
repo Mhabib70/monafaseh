@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { readSessionToken } from "@/lib/session-token";
 
-// GET /api/auth/me — دریافت کاربر فعلی از cookie یا هدر پشتیبان (حالت iframe)
+// GET /api/auth/me — دریافت کاربر فعلی از cookie
 export async function GET(request: NextRequest) {
   try {
-    const token = readSessionToken(request);
+    const token = request.cookies.get("monafaseh-token")?.value;
 
     if (!token) {
       return NextResponse.json(

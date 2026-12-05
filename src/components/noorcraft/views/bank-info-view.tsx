@@ -1,7 +1,5 @@
 "use client";
 
-import { ArtBanner } from "@/components/darahim/quran-art";
-
 // ============================================================
 // اطلاعات بانکی + درآمد + درخواست تسویه (برای قاریان تأییدشده)
 // ============================================================
@@ -220,7 +218,6 @@ export function BankInfoView() {
         بازگشت به داشبورد
       </button>
 
-      <ArtBanner kind="coins" height={120} className="mb-4" />
       <div className="mb-6 flex items-center gap-3">
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-noor-green/20">
           <Landmark className="h-8 w-8 text-noor-green" />

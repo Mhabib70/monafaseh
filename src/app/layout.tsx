@@ -1,9 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import { Vazirmatn, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { PwaRegister } from "@/components/noorcraft/pwa-register";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/noorcraft/theme-provider";
+
+// Body font — clean, modern, highly legible Persian sans-serif
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  variable: "--font-vazirmatn",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "منافسه — محفل زنده تلاوت و رقابت قرآنی",
@@ -51,8 +64,8 @@ export const viewport: Viewport = {
   userScalable: true,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#070806" },
-    { media: "(prefers-color-scheme: dark)", color: "#070806" },
+    { media: "(prefers-color-scheme: light)", color: "#fdf9ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
   ],
 };
 
@@ -62,14 +75,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" className="dark" suppressHydrationWarning>
       <body
-        className="antialiased bg-background text-foreground"
+        className={`${vazirmatn.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          forcedTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
