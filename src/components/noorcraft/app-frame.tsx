@@ -222,15 +222,17 @@ export function AppFrame() {
 
   return (
     <div className="app-stage min-h-screen">
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-background lg:my-6 lg:min-h-[calc(100vh-3rem)] lg:rounded-[2.2rem] lg:border-2 lg:border-[#2E2E2A] lg:shadow-[0_20px_60px_rgba(0,0,0,0.6)] lg:overflow-hidden">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-background lg:my-6 lg:min-h-[calc(100vh-3rem)] lg:overflow-hidden lg:rounded-[2.6rem] lg:border lg:border-white/15 lg:shadow-[0_0_0_7px_rgba(0,0,0,0.6),0_40px_90px_rgba(0,0,0,0.65),0_0_80px_-20px_rgba(200,245,30,0.3)]">
+        {/* هالهٔ لیمویی بالای هر صفحه */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(90%_100%_at_50%_0%,rgba(200,245,30,0.13),transparent_72%)]" />
         {/* نوار وضعیت شبه iOS در دسکتاپ */}
         {showStatusBar && (
-          <div className="bg-background">
+          <div className="relative bg-transparent">
             <FakeStatusBar />
           </div>
         )}
 
-        <main className="flex-1 pb-24 lg:pb-28">
+        <main className="relative flex-1 pb-28 lg:pb-32">
           <ErrorBoundary>
             <AnimatePresence mode="wait">
               <motion.div

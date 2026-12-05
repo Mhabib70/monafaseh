@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner, ArtQuran } from "@/components/darahim/quran-art";
+
 // ============================================================
 // LandingView — صفحهٔ خوش‌آمد اپ منافسه (سبک Darahim)
 // حالت اپلیکیشنی: فشرده، لمسی، با کاشی‌های رنگی و دکمه‌های کپسولی
@@ -91,25 +93,18 @@ export function LandingView() {
   ];
 
   return (
-    <div className="min-h-full bg-noor-hero pb-10">
+    <div className="min-h-full bg-noor-hero pb-28">
       {/* ═══ HERO اپ ═══ */}
       <section className="px-4 pt-10">
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 200 }}
-          className="flex justify-center"
-        >
-          <span className="d-card-lime grid h-20 w-20 rotate-[-4deg] place-items-center rounded-3xl">
-            <Mic className="h-9 w-9 text-ink" strokeWidth={2.2} />
-          </span>
+        <motion.div initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 160 }}>
+          <ArtBanner kind="mosque" height={190} />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mt-6 text-center font-display text-[2.6rem] leading-[1.15] text-ink"
+          className="mt-6 text-center font-display text-[2.6rem] leading-[1.15] text-white"
         >
           محفلی برای{" "}
           <span className="relative inline-block">
@@ -122,7 +117,7 @@ export function LandingView() {
             >
               <path
                 d="M4 8 C 60 2, 140 2, 196 8"
-                stroke="#FF6B4A"
+                stroke="#C8F51E"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
@@ -150,12 +145,12 @@ export function LandingView() {
           {!user ? (
             <>
               <DButton
-                variant="ink"
+                variant="lime"
                 size="lg"
                 onClick={() => setView("auth")}
-                className="w-full text-base"
+                className="h-14 w-full text-base"
               >
-                <Sparkles className="h-5 w-5 text-lime" />
+                <Sparkles className="h-5 w-5" />
                 ورود / ثبت‌نام
               </DButton>
               <DButton
@@ -171,12 +166,12 @@ export function LandingView() {
           ) : (
             <>
               <DButton
-                variant="ink"
+                variant="lime"
                 size="lg"
                 onClick={() => setView("create-session")}
-                className="w-full text-base"
+                className="h-14 w-full text-base"
               >
-                <Video className="h-5 w-5 text-lime" />
+                <Video className="h-5 w-5" />
                 تشکیل محفل
               </DButton>
               <div className="grid grid-cols-2 gap-3">
@@ -228,7 +223,7 @@ export function LandingView() {
               className="d-card flex items-center gap-3 p-3.5"
             >
               <span
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-ink"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/20"
                 style={{ background: s.bg, color: s.iconColor }}
               >
                 {s.icon}
@@ -265,15 +260,15 @@ export function LandingView() {
               transition={{ delay: i * 0.04 }}
               whileTap={{ scale: 0.97 }}
               onClick={f.action}
-              className="d-card p-4 text-right transition hover:shadow-[0_4px_0_0_#1D1D1B]"
+              className="d-card p-4 text-right transition hover:border-lime/40"
             >
               <span
-                className="mb-3 grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink"
+                className="mb-3 grid h-11 w-11 place-items-center rounded-2xl border border-white/20"
                 style={{ background: f.bg, color: f.bg === "#CDF138" || f.bg === "#FFE9A3" || f.bg === "#D9F2DC" ? "#1D1D1B" : "#fff" }}
               >
                 {f.icon}
               </span>
-              <h3 className="font-rounded text-sm font-extrabold">{f.title}</h3>
+              <h3 className="text-sm font-extrabold">{f.title}</h3>
               <p className="mt-1 text-[11px] leading-5 text-muted-foreground">{f.desc}</p>
             </motion.button>
           ))}
@@ -287,7 +282,8 @@ export function LandingView() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
-          <div className="d-card-lime p-5 text-center">
+          <div className="d-card-lime relative overflow-hidden p-5 text-center">
+            <ArtQuran className="mx-auto mb-1 h-24 w-auto opacity-90 [filter:brightness(0.15)]" />
             <p className="font-quran text-xl leading-loose text-ink">
               وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ
             </p>

@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -212,6 +214,7 @@ export function LoungeView() {
         >
           <div className="flex items-center justify-between gap-4">
             <div>
+              <ArtBanner kind="chat" height={120} className="mb-2" />
               <NoorBadge variant="yellow" icon={<Sparkles className="h-3 w-3" />}>
                 محل گفتگوی قاریان
               </NoorBadge>

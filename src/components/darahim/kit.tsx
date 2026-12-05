@@ -146,7 +146,7 @@ export function DSectionHeader({
       {actionLabel && (
         <button
           onClick={onAction}
-          className="text-xs font-bold text-muted-foreground transition hover:text-foreground"
+          className="text-xs font-bold text-lime/80 transition hover:text-lime"
         >
           {actionLabel}
         </button>
@@ -186,7 +186,7 @@ export function DAvatar({
       <div
         className={cn(
           "rounded-2xl overflow-hidden",
-          ring && "border-2 border-ink shadow-[0_2px_0_0_#1D1D1B]",
+          ring && "border border-lime/50 shadow-[0_0_16px_-4px_rgba(200,245,30,0.5)]",
         )}
       >
         <NoorAvatar
@@ -238,7 +238,7 @@ export function DQuickRow({
             className="d-tile-box"
             style={{ background: "transparent", borderStyle: "dashed" }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8F51E" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
               <path d="M12 5v14" /><path d="M5 12h14" />
             </svg>
           </span>

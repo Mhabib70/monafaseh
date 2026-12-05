@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -471,6 +473,7 @@ export function AuthView() {
           animate={{ opacity: 1, y: 0 }}
           className="mx-auto mb-6 text-center"
         >
+          <ArtBanner kind="lantern" height={130} className="mb-2" />
           <NoorBadge variant="yellow" icon={<Sparkles className="h-3 w-3" />}>
             {isEditMode ? "ویرایش پروفایل" : "ورود به محفل منافسه"}
           </NoorBadge>

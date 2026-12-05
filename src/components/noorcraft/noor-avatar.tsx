@@ -27,7 +27,7 @@ const sizeMap = {
 };
 
 const ringMap = {
-  none: "ring-2 ring-white dark:ring-background",
+  none: "ring-2 ring-white/90 dark:ring-white/10",
   active: "ring-4 ring-noor-yellow ring-offset-2 ring-offset-background",
   muted: "ring-2 ring-muted-foreground/30",
   good: "ring-4 ring-noor-green ring-offset-2 ring-offset-background",
@@ -68,7 +68,7 @@ const FEMALE_AVATARS = [
   "/avatars/female-qaria-4.jpg",
 ];
 
-function getCharacterAvatar(name: string, gender?: string | null): string {
+export function getCharacterAvatar(name: string, gender?: string | null): string {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = ((hash << 5) - hash) + name.charCodeAt(i);

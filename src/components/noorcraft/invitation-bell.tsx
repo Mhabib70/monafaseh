@@ -170,7 +170,7 @@ export function InvitationBell() {
       {/* Bell button */}
       <button
         onClick={() => setShowDropdown((v) => !v)}
-        className="relative grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-card text-ink shadow-[0_2px_0_0_#1D1D1B] transition active:translate-y-[2px] active:shadow-none dark:border-[#3A3A36] dark:bg-[#242421] dark:text-white"
+        className="relative grid h-11 w-11 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-foreground backdrop-blur-md transition active:scale-95"
         aria-label="دعوت‌ها"
         title="دعوت‌ها"
       >

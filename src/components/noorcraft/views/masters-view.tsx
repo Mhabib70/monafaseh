@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 // ============================================================
 // استادان آنلاین — لیست قاریان تأییدشده (تیک آبی)
 // آنلاین‌ها کادر آبی دارند و قابل رزرو هستند (۱ امتیاز = ۱ جلسه)
@@ -134,6 +136,7 @@ export function MastersView() {
         بازگشت به داشبورد
       </button>
 
+      <ArtBanner kind="seal" height={120} className="mb-4" />
       <div className="mb-6 flex items-center gap-3">
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-noor-sky/20">
           <UserCheck className="h-8 w-8 text-noor-sky" />

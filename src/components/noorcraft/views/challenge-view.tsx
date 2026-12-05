@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -421,14 +423,7 @@ export function ChallengeView() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 text-center"
         >
-          <motion.div
-            initial={{ scale: 0, rotate: -10 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 200, delay: 0.1 }}
-            className="mx-auto mb-4 grid h-24 w-24 rotate-[-4deg] place-items-center rounded-[1.8rem] border-2 border-ink bg-coral shadow-[0_4px_0_0_#1D1D1B]"
-          >
-            <Flame className="h-12 w-12 text-white" />
-          </motion.div>
+          <ArtBanner kind="trophy" height={150} className="mb-2" />
           <NoorBadge variant="coral" icon={<Flame className="h-3 w-3" />}>
             چالش زنده رقابت
           </NoorBadge>

@@ -1,14 +1,18 @@
 "use client";
 
 // ============================================================
-// نوار ناوبری پایین — سبک اپلیکیشن Darahim
-// ۵ تب: خانه / محافل / [ضبط - مرکزی] / چالش / پروفایل
-// تب فعال: کپسول لیمویی · دکمه مرکزی: دایره مشکی با آیکون لیمویی
+// نوار ناوبری پایین — کپسول شناور شیشه‌ای (Neon)
+// ۵ مقصد: خانه / محافل / [تلاوت جدید — مرکزی] / چالش / داشبورد
+// تب فعال: کپسول لیمویی با برچسب · دکمهٔ مرکزی: دایرهٔ لیمویی درخشان
+// پروفایل از آواتار بالای صفحه‌ها در دسترس است
 // ============================================================
 
+import { motion } from "framer-motion";
 import { useNoorStore } from "@/store/noor-store";
 import { cn } from "@/lib/utils";
-import { IconHome, IconMic, IconSwords, IconUser } from "./app-icons";
+import { IconHome, IconMic, IconSwords, IconDashboard } from "./app-icons";
+
+type TabView = "feed" | "sessions" | "challenge" | "dashboard";
 
 function tap() {
   if (typeof navigator !== "undefined" && "vibrate" in navigator) {
@@ -22,82 +26,79 @@ export function BottomNav() {
   const user = useNoorStore((s) => s.user);
   const view = useNoorStore((s) => s.view);
   const setView = useNoorStore((s) => s.setView);
-  const setProfileUserId = useNoorStore((s) => s.setProfileUserId);
 
   if (!user) return null;
 
   const go = (v: Parameters<typeof setView>[0]) => {
     tap();
-    if (v === "profile") setProfileUserId(null); // پروفایل خود کاربر
     setView(v);
   };
 
-  const tabs = [
-    { key: "feed", label: "خانه", icon: <IconHome size={21} />, view: "feed" as const },
-    { key: "sessions", label: "محافل", icon: <IconMic size={21} />, view: "sessions" as const },
-    { key: "challenge", label: "چالش", icon: <IconSwords size={21} />, view: "challenge" as const },
-    { key: "profile", label: "پروفایل", icon: <IconUser size={21} />, view: "profile" as const },
+  const tabs: { label: string; icon: React.ReactNode; view: TabView }[] = [
+    { label: "خانه", icon: <IconHome size={21} />, view: "feed" },
+    { label: "محافل", icon: <IconMic size={21} />, view: "sessions" },
+    { label: "چالش", icon: <IconSwords size={21} />, view: "challenge" },
+    { label: "داشبورد", icon: <IconDashboard size={21} />, view: "dashboard" },
   ];
-
-  const isActive = (v: string) =>
-    view === v || (v === "feed" && view === "dashboard");
 
   return (
     <nav
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2"
+      className="pointer-events-none fixed bottom-0 left-1/2 z-40 w-full max-w-[430px] -translate-x-1/2 px-4 pb-[max(env(safe-area-inset-bottom),14px)]"
       aria-label="ناوبری اصلی"
     >
-      <div className="border-t-2 border-ink bg-card px-3 pb-safe pt-2 dark:border-[#33332F]">
-        <div className="flex items-center justify-between">
-          {/* تب‌های راست (RTL: اول لیست = راست) */}
-          {tabs.slice(0, 2).map((it) => (
-            <TabButton key={it.key} it={it} active={isActive(it.view)} go={go} />
-          ))}
+      <div className="pointer-events-auto flex items-center justify-between rounded-full border border-white/10 bg-[#0A0C06]/85 p-1.5 shadow-[0_20px_44px_-10px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
+        {tabs.slice(0, 2).map((t) => (
+          <TabButton key={t.view} t={t} active={view === t.view} go={go} />
+        ))}
 
-          {/* دکمه مرکزی ضبط — دایره مشکی با آیکون لیمویی */}
-          <button
-            onClick={() => go("create-session")}
-            aria-label="ضبط تلاوت جدید"
-            className={cn(
-              "-mt-7 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-ink bg-ink text-lime shadow-[0_3px_0_0_#1D1D1B] transition-transform active:translate-y-[3px] active:shadow-none",
-              view === "create-session" && "ring-4 ring-lime/50",
-            )}
-          >
-            <IconMic size={24} />
-          </button>
+        {/* دکمهٔ مرکزی: تلاوت جدید */}
+        <button
+          onClick={() => go("create-session")}
+          aria-label="تشکیل محفل جدید"
+          className={cn(
+            "n-cta grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full",
+            view === "create-session" && "ring-4 ring-lime/30",
+          )}
+        >
+          <IconMic size={24} />
+        </button>
 
-          {tabs.slice(2).map((it) => (
-            <TabButton key={it.key} it={it} active={isActive(it.view)} go={go} />
-          ))}
-        </div>
+        {tabs.slice(2).map((t) => (
+          <TabButton key={t.view} t={t} active={view === t.view} go={go} />
+        ))}
       </div>
     </nav>
   );
 }
 
 function TabButton({
-  it,
+  t,
   active,
   go,
 }: {
-  it: { key: string; label: string; icon: React.ReactNode; view: "feed" | "sessions" | "challenge" | "profile" };
+  t: { label: string; icon: React.ReactNode; view: TabView };
   active: boolean;
-  go: (v: "feed" | "sessions" | "challenge" | "profile") => void;
+  go: (v: TabView) => void;
 }) {
   return (
     <button
-      onClick={() => go(it.view)}
-      aria-label={it.label}
+      onClick={() => go(t.view)}
+      aria-label={t.label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-11 items-center gap-1.5 rounded-full px-3 transition-colors",
-        active ? "bg-lime text-ink shadow-[0_2px_0_0_#1D1D1B]" : "text-muted-foreground",
+        "relative flex h-[46px] items-center justify-center gap-1.5 rounded-full transition-colors",
+        active ? "px-4 text-ink" : "w-[46px] text-white/55 hover:text-white/80",
       )}
     >
-      {it.icon}
-      <span className={cn("text-[10.5px] font-extrabold leading-none", !active && "hidden sm:inline")}>
-        {it.label}
-      </span>
+      {active && (
+        <motion.span
+          layoutId="nav-pill"
+          className="absolute inset-0 rounded-full bg-lime shadow-[0_0_26px_-2px_rgba(200,245,30,0.55)]"
+          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+        />
+      )}
+      <span className="relative z-10">{t.icon}</span>
+      {active && <span className="relative z-10 text-[12px] font-extrabold leading-none">{t.label}</span>}
     </button>
   );
 }

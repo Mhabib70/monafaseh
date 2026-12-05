@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* فونت اصلی اپ: «بی‌زر» (B Zar) — برای همهٔ متن‌ها، عنوان‌ها و اعداد */
+@font-face {
+  font-family: 'BZar';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/BZar.woff') format('woff'), url('/fonts/BZar.ttf') format('truetype');
+}
+
 /* Monafaseh local font definitions — loaded inline because @import needs relative paths */
 @font-face {
   font-family: 'Lalezar';
@@ -43,11 +52,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-vazirmatn);
-  --font-display: "Lalezar", var(--font-vazirmatn), system-ui, sans-serif;
-  --font-rounded: "Baloo Bhaijaan 2", var(--font-vazirmatn), system-ui, sans-serif;
+  --font-sans: "BZar", system-ui, sans-serif;
+  --font-display: "BZar", system-ui, sans-serif;
+  --font-rounded: "BZar", system-ui, sans-serif;
   --font-quran: "Amiri Quran", "Baloo Bhaijaan 2", serif;
-  --font-mono: var(--font-geist-mono);
+  --font-mono: "BZar", ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -79,9 +88,9 @@
   --color-card: var(--card);
 
   /* === Darahim brand palette — «منافسه» نسخه اپلیکیشنی === */
-  --color-lime: #CDF138;           /* لیمویی اصلی */
-  --color-lime-soft: #E7FA8A;      /* لیمویی ملایم */
-  --color-ink: #1D1D1B;            /* مشکی جوهری */
+  --color-lime: #C8F51E;           /* لیمویی نئونی */
+  --color-lime-soft: #E4FF7A;      /* لیمویی ملایم */
+  --color-ink: #0E1008;            /* مشکی جوهری (متن روی لیمویی) */
   --color-ink-soft: #3A3A36;       /* مشکی نرم */
   --color-cream: #F5F4EF;          /* کرم پس‌زمینه */
   --color-coral: #FF6B4A;          /* مرجانی */
@@ -143,39 +152,39 @@
 }
 
 .dark {
-  /* === تم تیره «Darahim Night» — صفحه گوشی مشکی با لیمویی === */
+  /* === تم «Neon Night» — مشکی عمیق با لیمویی نئونی === */
   color-scheme: dark;
-  --background: #131311;
-  --foreground: #F5F4EF;
-  --card: #1C1C1A;
-  --card-foreground: #F5F4EF;
-  --popover: #1C1C1A;
-  --popover-foreground: #F5F4EF;
-  --primary: #CDF138;
-  --primary-foreground: #1D1D1B;
-  --secondary: #242421;
-  --secondary-foreground: #F5F4EF;
-  --muted: #242421;
-  --muted-foreground: #A5A59B;
-  --accent: #2A2A26;
-  --accent-foreground: #F5F4EF;
+  --background: #070806;
+  --foreground: #F4F6EA;
+  --card: #10130B;
+  --card-foreground: #F4F6EA;
+  --popover: #12150D;
+  --popover-foreground: #F4F6EA;
+  --primary: #C8F51E;
+  --primary-foreground: #0E1008;
+  --secondary: #1A1E12;
+  --secondary-foreground: #F4F6EA;
+  --muted: #1A1E12;
+  --muted-foreground: #9AA18A;
+  --accent: #20261A;
+  --accent-foreground: #F4F6EA;
   --destructive: #FF6B4A;
-  --border: #33332F;
-  --input: #3A3A36;
-  --ring: #CDF138;
-  --chart-1: #CDF138;
+  --border: #252A1A;
+  --input: #2D3321;
+  --ring: #C8F51E;
+  --chart-1: #C8F51E;
   --chart-2: #FF6B4A;
   --chart-3: #9B7BFF;
   --chart-4: #4D9EFF;
   --chart-5: #35C76A;
-  --sidebar: #1C1C1A;
-  --sidebar-foreground: #F5F4EF;
-  --sidebar-primary: #CDF138;
-  --sidebar-primary-foreground: #1D1D1B;
-  --sidebar-accent: #242421;
-  --sidebar-accent-foreground: #F5F4EF;
-  --sidebar-border: #33332F;
-  --sidebar-ring: #CDF138;
+  --sidebar: #10130B;
+  --sidebar-foreground: #F4F6EA;
+  --sidebar-primary: #C8F51E;
+  --sidebar-primary-foreground: #0E1008;
+  --sidebar-accent: #1A1E12;
+  --sidebar-accent-foreground: #F4F6EA;
+  --sidebar-border: #252A1A;
+  --sidebar-ring: #C8F51E;
 }
 
 @layer base {
@@ -187,19 +196,19 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-vazirmatn), system-ui, sans-serif;
+    font-family: "BZar", system-ui, sans-serif;
     font-feature-settings: "ss01", "cv01";
     letter-spacing: -0.005em;
   }
 
   h1, h2, h3 {
-    font-family: "Lalezar", var(--font-vazirmatn), system-ui, sans-serif !important;
-    font-weight: 400 !important;
-    letter-spacing: 0;
-    line-height: 1.15;
+    font-family: "BZar", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   h4, h5, h6 {
-    font-family: "Baloo Bhaijaan 2", var(--font-vazirmatn), system-ui, sans-serif !important;
+    font-family: "BZar", system-ui, sans-serif !important;
     font-weight: 700;
     letter-spacing: -0.01em;
   }
@@ -211,22 +220,22 @@
    ============================================================ */
 @layer utilities {
   .font-display {
-    font-family: "Lalezar", var(--font-vazirmatn), system-ui, sans-serif !important;
-    font-weight: 400 !important;
-    letter-spacing: 0;
+    font-family: "BZar", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
   }
   .font-rounded {
-    font-family: "Baloo Bhaijaan 2", var(--font-vazirmatn), system-ui, sans-serif !important;
+    font-family: "BZar", system-ui, sans-serif !important;
   }
   .font-quran {
     font-family: "Amiri Quran", "Baloo Bhaijaan 2", serif !important;
     line-height: 2.2;
   }
   .font-body {
-    font-family: var(--font-vazirmatn), system-ui, sans-serif !important;
+    font-family: "BZar", system-ui, sans-serif !important;
   }
   .tabular-display {
-    font-family: var(--font-geist-mono), "Vazirmatn", monospace;
+    font-family: "BZar", system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
     font-weight: 800;
   }
@@ -286,7 +295,7 @@
     gap: 0.5rem;
     border-radius: 999px;
     font-weight: 800;
-    font-family: "Baloo Bhaijaan 2", var(--font-vazirmatn), system-ui, sans-serif;
+    font-family: "BZar", system-ui, sans-serif;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     -webkit-tap-highlight-color: transparent;
   }
@@ -418,23 +427,22 @@
 
   /* ── زیرنویس بخش: عنوان بولد + لینک ── */
   .d-section-title {
-    font-family: "Lalezar", var(--font-vazirmatn), system-ui, sans-serif !important;
-    font-weight: 400 !important;
-    font-size: 1.1rem;
+    font-family: "BZar", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem;
     line-height: 1.2;
   }
 
   /* ── فریم گوشی در دسکتاپ: پس‌زمینه تیره اطراف اپ ── */
   .app-stage {
-    background: #101010;
+    background: linear-gradient(180deg, #050604 0%, #0A0D04 38%, #2C3A05 68%, #8DB20E 88%, #C8F51E 100%);
+    background-attachment: fixed;
   }
   .app-stage::before {
     content: "";
     position: fixed;
     inset: 0;
-    background:
-      radial-gradient(circle at 20% 15%, rgba(205, 241, 56, 0.07), transparent 42%),
-      radial-gradient(circle at 82% 80%, rgba(255, 107, 74, 0.06), transparent 45%);
+    background: radial-gradient(60% 40% at 50% 100%, rgba(200, 245, 30, 0.35), transparent 70%);
     pointer-events: none;
   }
 
@@ -674,3 +682,177 @@ html, body {
 
 /* در حالت تیره هیچ پالس/هاله‌ای اجرا نمی‌شود */
 .dark .animate-pulse-glow { animation: none; }
+
+/* ============================================================
+   ✦ Neon Glass — طراحی جدید منافسه
+   الهام: اپ ورزشی تیره با لیمویی نئونی، کارت‌های شیشه‌ای،
+   حلقه‌های پیشرفت درخشان و ناوبری کپسولی شناور
+   (این لایه آخر می‌آید تا همهٔ صفحات قدیمی هم خودکار هماهنگ شوند)
+   ============================================================ */
+@layer utilities {
+  :root { --neon: #C8F51E; --neon-soft: #E4FF7A; --glass: rgba(255, 255, 255, 0.045); }
+
+  /* ── کارت‌های شیشه‌ای ── */
+  .dark .d-card,
+  .dark .d-card-pink, .dark .d-card-mint, .dark .d-card-lav,
+  .dark .d-card-sky, .dark .d-card-lemon {
+    background:
+      linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.022) 100%),
+      #0F120A;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 1.4rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 34px -14px rgba(0, 0, 0, 0.75);
+  }
+  .dark .d-card-mint  { background-image: radial-gradient(120% 100% at 100% 0%, rgba(53, 199, 106, 0.16), transparent 62%), linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-color: rgba(53, 199, 106, 0.28); }
+  .dark .d-card-pink  { background-image: radial-gradient(120% 100% at 100% 0%, rgba(255, 107, 74, 0.16), transparent 62%), linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-color: rgba(255, 107, 74, 0.28); }
+  .dark .d-card-lav   { background-image: radial-gradient(120% 100% at 100% 0%, rgba(155, 123, 255, 0.18), transparent 62%), linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-color: rgba(155, 123, 255, 0.3); }
+  .dark .d-card-sky   { background-image: radial-gradient(120% 100% at 100% 0%, rgba(77, 158, 255, 0.16), transparent 62%), linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-color: rgba(77, 158, 255, 0.28); }
+  .dark .d-card-lemon { background-image: radial-gradient(120% 100% at 100% 0%, rgba(200, 245, 30, 0.15), transparent 62%), linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-color: rgba(200, 245, 30, 0.28); }
+
+  /* کارت لیمویی — هایلایت اصلی با هالهٔ نئونی */
+  .dark .d-card-lime {
+    background: linear-gradient(160deg, #DBFF52 0%, #C8F51E 55%, #B3DE0E 100%);
+    color: #0E1008;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 1px rgba(200, 245, 30, 0.35), 0 18px 46px -12px rgba(200, 245, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .dark .d-card-ink {
+    background: linear-gradient(155deg, #151A0C, #0B0D07);
+    border: 1px solid rgba(200, 245, 30, 0.38);
+    border-radius: 1.4rem;
+    box-shadow: 0 0 30px -8px rgba(200, 245, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .dark .d-subcard {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    box-shadow: none;
+  }
+  .dark .d-card-lime .d-subcard { background: rgba(14, 16, 8, 0.88); color: #F4F6EA; border-color: rgba(14,16,8,.4); }
+
+  /* ── دکمه‌ها ── */
+  .d-btn { letter-spacing: -0.005em; }
+  .d-btn:active { transform: scale(0.97); }
+  .dark .d-btn-lime {
+    background: linear-gradient(180deg, #DDFF55, #C8F51E);
+    color: #0E1008;
+    border: 0;
+    box-shadow: 0 0 30px -2px rgba(200, 245, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .dark .d-btn-lime:active { box-shadow: 0 0 14px -2px rgba(200, 245, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+  .dark .d-btn-ink {
+    background: linear-gradient(180deg, rgba(200, 245, 30, 0.12), rgba(200, 245, 30, 0.05));
+    color: #F4F6EA;
+    border: 1px solid rgba(200, 245, 30, 0.38);
+    box-shadow: 0 0 22px -8px rgba(200, 245, 30, 0.45);
+  }
+  .dark .d-btn-ink:active { box-shadow: none; }
+  .dark .d-btn-white {
+    background: rgba(255, 255, 255, 0.07);
+    color: #F4F6EA;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .dark .d-btn-white:active { box-shadow: none; }
+  .dark .d-btn-coral {
+    background: linear-gradient(180deg, #FF8566, #FF6B4A);
+    color: #fff;
+    border: 0;
+    box-shadow: 0 0 26px -4px rgba(255, 107, 74, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .dark .d-btn-coral:active { box-shadow: none; }
+
+  /* ── برچسب‌ها: شیشه‌ای رنگی ── */
+  .dark .d-badge { border-width: 1px; font-weight: 700; }
+  .dark .d-badge-lime  { background: rgba(200, 245, 30, 0.14);  color: #C8F51E; border-color: rgba(200, 245, 30, 0.38); }
+  .dark .d-badge-coral { background: rgba(255, 107, 74, 0.16);  color: #FF9078; border-color: rgba(255, 107, 74, 0.4); }
+  .dark .d-badge-lemon { background: rgba(255, 214, 102, 0.14); color: #FFD666; border-color: rgba(255, 214, 102, 0.35); }
+  .dark .d-badge-pink  { background: rgba(255, 120, 150, 0.14); color: #FF9DB1; border-color: rgba(255, 120, 150, 0.35); }
+  .dark .d-badge-mint  { background: rgba(53, 199, 106, 0.15);  color: #62E592; border-color: rgba(53, 199, 106, 0.38); }
+  .dark .d-badge-lav   { background: rgba(155, 123, 255, 0.17); color: #B9A4FF; border-color: rgba(155, 123, 255, 0.4); }
+  .dark .d-badge-sky   { background: rgba(77, 158, 255, 0.15);  color: #86BDFF; border-color: rgba(77, 158, 255, 0.38); }
+  .dark .d-badge-ink   { background: #C8F51E; color: #0E1008; border-color: #C8F51E; }
+  .dark .d-card-lime .d-badge-coral { background: #FF6B4A; color: #fff; border-color: transparent; }
+
+  /* ── کاشی‌ها ── */
+  .d-tile-box { border-radius: 1.2rem; }
+  .dark .d-tile-box {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .dark .d-tile:active .d-tile-box { transform: scale(0.94); box-shadow: none; }
+
+  /* ── ورودی ── */
+  .dark .d-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+  }
+  .dark .d-input:focus { border-color: #C8F51E; box-shadow: 0 0 0 3px rgba(200, 245, 30, 0.16); }
+
+  /* ── هدر و جداکننده‌ها ── */
+  .dark .d-appbar { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dark .d-dashed { border-color: rgba(255, 255, 255, 0.16); }
+  .dark .d-dashed-soft { border-color: rgba(255, 255, 255, 0.09); }
+
+  /* ── پس‌زمینهٔ صفحات: مشکی با هالهٔ لیمویی بالا (مثل اسکرین‌های مرجع) ── */
+  .dark .bg-noor-hero {
+    background:
+      radial-gradient(110% 46% at 50% -8%, rgba(200, 245, 30, 0.26), transparent 68%),
+      radial-gradient(70% 30% at 100% 38%, rgba(200, 245, 30, 0.05), transparent 70%),
+      #070806;
+  }
+  .dark .bg-noor-gradient { background: linear-gradient(160deg, #10130B 0%, #080A05 100%); }
+  .dark .glass-panel { background: rgba(10, 12, 7, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); }
+
+  /* ── نگاشت کلاس‌های قدیمی ── */
+  .dark .noor-card-sky, .dark .noor-card-yellow, .dark .noor-card-coral,
+  .dark .noor-card-green, .dark .noor-card-rainbow {
+    background: linear-gradient(155deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), #0F120A;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 30px -14px rgba(0,0,0,.7);
+  }
+  .dark .noor-card-yellow { border-color: rgba(200, 245, 30, 0.3); }
+  .dark .shadow-chunky-yellow { box-shadow: 0 0 26px -4px rgba(200, 245, 30, 0.45), inset 0 1px 0 rgba(255,255,255,.5); }
+  .dark .shadow-chunky-coral  { box-shadow: 0 0 24px -4px rgba(255, 107, 74, 0.5), inset 0 1px 0 rgba(255,255,255,.3); }
+  .dark .shadow-chunky, .dark .shadow-chunky-green, .dark .shadow-chunky-sky {
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .dark .bg-noor-navy { background: #171C0E; border: 1px solid rgba(200, 245, 30, 0.3); }
+  .dark .btn-3d-gold { box-shadow: 0 0 26px -4px rgba(200, 245, 30, 0.5), inset 0 1px 2px rgba(255,255,255,.6); }
+
+  /* ── ابزارهای تازه ── */
+  .n-glass {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.022)), rgba(12, 14, 8, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1.4rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 34px -14px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .n-glow { filter: drop-shadow(0 0 10px rgba(200, 245, 30, 0.6)); }
+  .n-glow-text { text-shadow: 0 0 22px rgba(200, 245, 30, 0.55); }
+  .n-cta {
+    background: linear-gradient(180deg, #E0FF5C, #C8F51E);
+    color: #0E1008;
+    box-shadow: 0 0 36px -2px rgba(200, 245, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .n-cta:active { transform: scale(0.97); box-shadow: 0 0 16px -2px rgba(200, 245, 30, 0.5), inset 0 1px 0 rgba(255,255,255,.65); }
+  .n-serif { font-family: ui-serif, Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .animate-wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
+  .animate-dash { animation: dashflow 2.2s linear infinite; }
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes dashflow { to { stroke-dashoffset: -24; } }
+
+/* اسکرول‌بار لیمویی ظریف */
+.dark ::-webkit-scrollbar-thumb { background: rgba(200, 245, 30, 0.22); }
+.dark ::-webkit-scrollbar-thumb:hover { background: rgba(200, 245, 30, 0.4); }

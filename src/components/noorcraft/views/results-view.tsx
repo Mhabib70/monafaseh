@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 import { motion } from "framer-motion";
 import {
   Trophy,
@@ -77,6 +79,7 @@ export function ResultsView() {
           transition={{ delay: 0.2 }}
           className="text-center"
         >
+          <ArtBanner kind="trophy" height={120} className="mb-2" />
           <NoorBadge variant="green" icon={<Trophy className="h-3 w-3" />}>
             تلاوت موفق
           </NoorBadge>

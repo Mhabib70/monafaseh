@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -422,6 +424,7 @@ export function BlogView() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-6 text-center"
         >
+          <ArtBanner kind="scroll" height={120} className="mb-2" />
           <NoorBadge variant="coral" icon={<Sparkles className="h-3 w-3" />}>
             یادداشت‌ها و تجربه‌های منافسه
           </NoorBadge>

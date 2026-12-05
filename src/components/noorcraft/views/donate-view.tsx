@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 // ============================================================
 // حمایت مالی — پرداخت مبلغ دلخواه برای رشد و توسعه منافسه
 // (بدون دریافت امتیاز؛ صرفاً حمایت)
@@ -76,9 +78,7 @@ export function DonateView() {
       </button>
 
       <NoorCard className="noor-card-green p-6 text-center">
-        <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-noor-green/20">
-          <Sprout className="h-8 w-8 text-noor-green" />
-        </div>
+        <ArtBanner kind="heart" height={130} className="mb-3" />
         <h1 className="font-display text-2xl font-bold">حمایت از رشد منافسه</h1>
         <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-muted-foreground">
           منافسه بدون نمایش تبلیغ مزاحم و با هدف خدمت به قاریان قرآن اداره می‌شود.

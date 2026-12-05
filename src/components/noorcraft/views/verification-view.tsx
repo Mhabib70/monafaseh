@@ -1,5 +1,7 @@
 "use client";
 
+import { ArtBanner } from "@/components/darahim/quran-art";
+
 // ============================================================
 // آزمون احراز قاری — ویزارد سه‌گامی
 // گام ۱: شناخت شما (نام + اطلاعات پروفایل)
@@ -309,6 +311,7 @@ export function VerificationView() {
         </p>
       </NoorCard>
 
+      <ArtBanner kind="seal" height={120} className="mb-4" />
       <div className="mb-6 flex items-center gap-3">
         <div className="grid h-14 w-14 place-items-center rounded-2xl bg-noor-yellow/20">
           <Mic2 className="h-8 w-8 text-noor-yellow" />
