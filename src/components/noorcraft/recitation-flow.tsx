@@ -130,7 +130,7 @@ export function RecitationFlow({ currentUserName }: RecitationFlowProps) {
   return (
     <div className="space-y-3">
       {/* Round + status bar */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/5 p-3 backdrop-blur-md">
+      <div className="flex items-center justify-between gap-2 n-glass !rounded-2xl p-3">
         <div className="flex items-center gap-2">
           <NoorBadge variant="yellow" icon={<Trophy className="h-3 w-3" />}>
             دور {currentRound.toLocaleString("fa-IR")}
@@ -255,7 +255,7 @@ export function RecitationFlow({ currentUserName }: RecitationFlowProps) {
                   <Clock className="h-3 w-3" />
                   زمان
                 </div>
-                <div className="font-mono text-2xl font-bold text-noor-yellow">
+                <div className="text-2xl font-extrabold tabular-nums text-noor-yellow">
                   {formatDuration(elapsed)}
                 </div>
               </div>
@@ -298,7 +298,7 @@ export function RecitationFlow({ currentUserName }: RecitationFlowProps) {
       </AnimatePresence>
 
       {/* Next up */}
-      <div className="rounded-2xl bg-white/5 p-3 backdrop-blur-md">
+      <div className="n-glass !rounded-2xl p-3">
         <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
           <ArrowLeft className="h-3.5 w-3.5" />
           نفرات بعدی
@@ -362,7 +362,7 @@ export function RecitationFlow({ currentUserName }: RecitationFlowProps) {
                       description: `${star.toLocaleString("fa-IR")} ستاره به تلاوت داده شد.`,
                     });
                   }}
-                  className="grid h-10 w-10 place-items-center rounded-xl bg-white/50 text-noor-yellow transition hover:scale-110 hover:bg-white"
+                  className="grid h-10 w-10 place-items-center rounded-xl border border-lime/30 bg-lime/10 text-lime transition hover:scale-110 hover:bg-lime/20"
                 >
                   <Star className="h-5 w-5 fill-current" />
                 </button>
@@ -389,7 +389,7 @@ export function RecitationFlow({ currentUserName }: RecitationFlowProps) {
 
       {/* Quick history (last 3) */}
       {history.length > 0 && (
-        <div className="rounded-2xl bg-white/5 p-3 backdrop-blur-md">
+        <div className="n-glass !rounded-2xl p-3">
           <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
             <Users className="h-3.5 w-3.5" />
             آخرین تلاوت‌ها

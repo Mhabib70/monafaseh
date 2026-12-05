@@ -6,6 +6,7 @@
 // ابزار مدیریت (سنجاق/حذف/سکوت) و گیت جداسازی جنسیتی
 // ============================================================
 
+import { ArtChat, ArtSeal } from "@/components/darahim/quran-art";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -424,9 +425,7 @@ export function LoungeRoomView() {
     return (
       <div className="grid min-h-[60vh] place-items-center bg-noor-hero px-4">
         <NoorCard className="max-w-md p-8 text-center noor-card-coral">
-          <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-noor-coral/15 text-3xl">
-            🔒
-          </div>
+          <ArtSeal className="mx-auto -mt-2 mb-1 h-28 w-auto" />
           <h2 className="text-xl font-bold">دسترسی به این تالار ندارید</h2>
           <p className="mt-2 text-sm text-muted-foreground">{blocked}</p>
           <NoorButton variant="yellow" className="mt-5" onClick={() => setView("lounge")}>
@@ -441,7 +440,8 @@ export function LoungeRoomView() {
     return (
       <div className="grid min-h-[60vh] place-items-center">
         <div className="text-center">
-          <p className="text-muted-foreground">تالاری پیدا نشد.</p>
+          <ArtChat className="mx-auto h-28 w-auto" />
+          <p className="mt-2 text-muted-foreground">تالاری پیدا نشد.</p>
           <NoorButton variant="yellow" className="mt-4" onClick={() => setView("lounge")}>
             بازگشت به تالارها
           </NoorButton>
@@ -459,7 +459,7 @@ export function LoungeRoomView() {
         </div>
 
         {/* هدر — سبک تلگرام */}
-        <div className="glass-panel mb-2 flex items-center justify-between gap-2 rounded-2xl px-3 py-2">
+        <div className="n-glass mb-2 flex items-center justify-between gap-2 !rounded-2xl px-3 py-2">
           <div className="flex min-w-0 items-center gap-3">
             <div
               className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-noor-navy shadow-md"
@@ -547,12 +547,12 @@ export function LoungeRoomView() {
         {/* ناحیه پیام‌ها */}
         <div
           ref={listRef}
-          className="glass-panel min-h-0 flex-1 space-y-1.5 overflow-y-auto rounded-2xl p-3"
+          className="n-glass min-h-0 flex-1 space-y-1.5 overflow-y-auto !rounded-2xl p-3"
         >
           {messages.length === 0 ? (
             <div className="grid h-full place-items-center text-center text-sm text-muted-foreground">
               <div>
-                <div className="mb-2 text-4xl">💬</div>
+                <ArtChat className="mx-auto mb-1 h-28 w-auto" />
                 <p>هنوز پیامی ارسال نشده است</p>
                 <p className="mt-1 text-xs">اولین پیام را شما ارسال کنید!</p>
               </div>

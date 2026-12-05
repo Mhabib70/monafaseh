@@ -33,6 +33,8 @@ import { WebRTCVideoChat } from "../webrtc-video-chat";
 import { RecitationFlow } from "../recitation-flow";
 import { RecitationSetup } from "../recitation-setup";
 import { RecitationHistory } from "../recitation-history";
+import { LivePanel } from "../live-panel";
+import { ArtMic } from "@/components/darahim/quran-art";
 import { QuranDisplay } from "../quran-display";
 import { useNoorStore, randomColor } from "@/store/noor-store";
 import { useRecitationStore } from "@/store/recitation-store";
@@ -415,7 +417,7 @@ export function SessionRoomView() {
   }
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] bg-gradient-to-br from-[#0b0a08] via-[#12110d] to-[#080706] text-white">
+    <div className="relative min-h-[calc(100vh-4rem)] bg-noor-hero pb-28 text-white">
       {/* Floating reactions */}
       <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
         <AnimatePresence>
@@ -430,7 +432,7 @@ export function SessionRoomView() {
           {/* Main stage */}
           <div className="space-y-3">
             {/* HUD top bar */}
-            <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/5 px-3 py-2 backdrop-blur-md sm:px-4">
+            <div className="n-glass flex items-center justify-between gap-2 !rounded-2xl px-3 py-2.5 sm:px-4">
               <div className="flex items-center gap-2">
                 <NoorBadge variant="coral">
                   <span className="flex items-center gap-1">
@@ -482,7 +484,7 @@ export function SessionRoomView() {
 
             {/* WebRTC video conference area — taller when active for better experience */}
             <div
-              className={`relative w-full overflow-hidden rounded-2xl border-2 border-white/15 bg-black ${
+              className={`relative w-full overflow-hidden rounded-[1.6rem] border border-lime/35 bg-black shadow-[0_0_40px_-12px_rgba(200,245,30,0.5)] ${
                 jitsiActive
                   ? "h-[55vh] min-h-[300px] sm:h-[60vh] sm:min-h-[400px]"
                   : "h-[58vh] min-h-[360px] sm:h-[60vh] sm:min-h-[440px]"
@@ -535,11 +537,10 @@ export function SessionRoomView() {
                   <div className="absolute inset-0 z-20 overflow-y-auto bg-gradient-to-br from-noor-navy/80 to-black/80 backdrop-blur-sm">
                     <div className="flex min-h-full flex-col items-center justify-center gap-3 p-4 text-center text-white sm:gap-4 sm:p-6">
                       <motion.div
-                        className="grid h-16 w-16 place-items-center rounded-full bg-noor-yellow shadow-chunky-yellow sm:h-20 sm:w-20"
                         animate={{ y: [0, -8, 0] }}
                         transition={{ duration: 2.5, repeat: Infinity }}
                       >
-                        <Video className="h-8 w-8 text-noor-navy sm:h-10 sm:w-10" />
+                        <ArtMic className="h-28 w-auto sm:h-32" />
                       </motion.div>
                       <div>
                         <p className="font-display text-xl sm:text-2xl">محفل تصویری آماده است</p>
@@ -590,8 +591,30 @@ export function SessionRoomView() {
               )}
             </div>
 
+            {/* پنل محفل زنده: تایمر، آمار و دکمهٔ اصلی */}
+            <LivePanel
+              startedAt={activeSession.startedAt}
+              stats={[
+                { label: "شنوندگان", value: (activeSession.attendees ?? 0) + 1, icon: <Users className="h-3.5 w-3.5" /> },
+                { label: "ظرفیت", value: activeSession.capacity ?? 0, icon: <UserPlus className="h-3.5 w-3.5" />, tint: "#9B7BFF" },
+                { label: "امتیاز نور", value: user.stats.noorPoints, unit: "نور", icon: <Moon className="h-3.5 w-3.5" />, tint: "#FFB84D" },
+                { label: "نوع تلاوت", value: activeSession.recitationType ?? "—", icon: <Mic className="h-3.5 w-3.5" />, tint: "#FF6B4A" },
+                { label: "سوره", value: activeSession.surah ?? "—", icon: <Radio className="h-3.5 w-3.5" />, tint: "#4D9EFF" },
+              ]}
+              primary={
+                jitsiActive
+                  ? { icon: <VideoOff className="h-8 w-8" />, label: "خروج از محفل تصویری", onClick: endJitsiSession }
+                  : { icon: <Video className="h-8 w-8" />, label: "شروع محفل تصویری", onClick: startJitsiSession }
+              }
+              finish={
+                isHost
+                  ? { label: "پایان محفل (میزبان)", onClick: endSession, disabled: leaving || ending }
+                  : { label: "خروج از محفل", onClick: leaveSession, disabled: leaving || ending }
+              }
+            />
+
             {/* Competition controls */}
-            <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white/5 p-3 backdrop-blur-md">
+            <div className="n-glass flex flex-wrap items-center gap-2 !rounded-2xl p-3">
               {competitionStatus === "setup" ? (
                 <NoorButton
                   variant="yellow"
@@ -614,16 +637,7 @@ export function SessionRoomView() {
                 </NoorButton>
               )}
 
-              {jitsiActive && (
-                <NoorButton
-                  variant="navy"
-                  size="md"
-                  onClick={endJitsiSession}
-                  leftIcon={<VideoOff className="h-4 w-4" />}
-                >
-                  خروج از محفل تصویری
-                </NoorButton>
-              )}
+
             </div>
 
             {/* Recitation Flow — replaces old queue + timer */}
